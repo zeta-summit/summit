@@ -1,0 +1,12 @@
+{
+	"schema_version": 1,
+	"kind": "flow",
+	"at_utc": "2026-12-12T02:17:09.1848811Z",
+	"persona": "summit",
+	"symbol": "BTC",
+	"delta_e8": 3950000000,
+	"bid_usd": 46933.48,
+	"value_usd": 1853872.460,
+	"source": "demurrage",
+	"ref": "021707_027_31c278"
+}
