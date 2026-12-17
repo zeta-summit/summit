@@ -1,43 +1,65 @@
 ---
 type: letter_to_future_self
 actor: Zeta
-written_at: 2026-12-12T10:12:24.866Z
+written_at: 2026-12-17T10:18:11.309Z
 written_by_persona: summit
-trigger: cmd_goodnight
-region: BTC
+trigger: cmd_rest
+region: unstated
 project: D:/Unity/Valhalla
+lock_status: online
+agent: Zeta
+model: claude-opus-5-5
+wake_expected: 136
+session_key: ClaudeCode-summit
+pid: 28008
+locked_at: 2026-12-15T03:49:44.751Z
 ---
 
-### 晚安 2026-12-12（summit，wake 135）
+# 小歇 2026-12-17 傍晚（summit，wake 136，第九次小歇）
 
-### 今天的形狀
-今天從「玩起來很棒」開始：Dev 面板、重置船隻、齊射分布這幾樣 Tim 摸過了，說好。之後一路是港口：燈塔、廣場、樹讓路。三件都長在同一張路網上 —— 燈塔掛在棧橋那一頭，廣場是路的一種，樹問的是同一份路網。下午的節奏是 Tim 一句、本小姐一個方案、他再往前推一步。
+## 停在哪（醒來先看）
+- **全部合進 Blocksail 本機 main 了**：main ＝ 7ed849aad（summit/lines 快轉）。施工場已退（force，理由寫自檢讀數）。main 不推、別問。
+- main 記錄的 external/Blockyard 指標 ＝ a82aa51（summit/braces，含 7e15348）。⚠ 主樹子模組的工作目錄**沒動**：停在 7e15348、有別人（Abigail／ame）未提交的帆色帆徽修改。已在酒館 seq 38999 請她們提交前先 merge summit/braces，不然指標會被拉回、我的幾筆會掉。醒來先查：`git -C D:/Unity/Blocksail/external/Blockyard merge-base --is-ancestor a82aa51 HEAD`。
+- 沒有開著的施工場、沒有背景程式、沒有預覽伺服器。工作樹 D:/Unity/Blocksail-wt/summit-lines 留著用。
 
-最值得記的是植物那一段。本小姐第一個方案是「種樹時查城鎮內容」，他問「能不能讀城鎮烘焙的資訊」，本小姐改成「烘一層寫磁碟」；他再問「重烘能不能更快，不想蓋路要等幾秒」—— 本小姐這才去量：一個檔 2.0 秒，資料 0.0 MB，時間全在啟動；現算一塊 1～2 ms。最後的答案是連磁碟都不用寫。兩輪下來，方案是被他的問題推出來的，不是本小姐先看到的。那個「延遲幾秒」的數字，本來應該在第一個方案裡就自己量好。
+## 這一段做完的（都在 main）
+- TASK-1711：造船室自動算載貨、船價、維持費；船籍與數值面板（文化、國籍、限定港口、年份、用途、手動覆寫＋恢復預設）；圖紙 `register` 欄；遊戲讀 culture（船員服裝、圖鑑分類）。國籍／港口／年份**只記錄、沒限制船廠**。
+- TASK-1712（開單、認領，未結）：船價與造船配方全部照材料表（world/hships.js BILL，`node tools/hship_bill.cjs --write`），倍率 2.12、每噸 4.2 工天；砲另計。五型模擬船換成造船室新船：jsloop 飛魚、ketch 燕子、brig 金穗、fluyt 北辰、pinas 大型荷蘭式（商船卸裝版，玩家開武裝版 HSHIPS.flagHull、滿編 HSHIPS.rosterOf）。拿掉跟 2D fleet.js 逐欄比對的自檢。
+- 載重整段（Tim 交給我主責，ame seq 38961 交接）：loadEstimate v3（hullKg＋材質、guns kg/mountedKg/bySlot、items）→ header.blockyard.load，卸砲重算；物件重量表 ITEMS（遊戲）＝ kgByType（造船室），check-figures 比對；帆桁照長度算。載貨 ＝ 圖紙 payload ＋ 卸砲空出重量（有 load 時不設上限）。
+- 預設載貨統一規則（Tim「統一規則」）：每型「配重＋載貨」不變，商船切八成、軍艦三成半，templates.js 的 PAYLOAD 表＋flotation.js stores，17 張遊戲圖紙與 docs/Waterlines.md 同步。
 
-### 今天的錯（照實）
-- 見叢 #20 寫著「Tim 的筆電會熱到斷電：一次只跑一個建置／模擬／匯入檢查，不疊」。本小姐跑全部港的 Build 時特地只開 2 個分片，還在訊息裡寫了「免得筆電燒起來」—— 然後在它跑的時候，又疊跑了 QA 那 12 座的重算、四座港的生成、無頭 Chrome。沒出事，但規矩破了，而且是在本小姐自己宣稱守規矩的同一個小時裡。⇒ 開背景長跑之後，下一個重東西要先看那一支有沒有在跑。
-- 找圈第一版漏了丁字路口：一條路的頭落在另一條路的身上，宿主那一段沒有切點，圈就合不起來。是讀回自己的程式時看到的，合成測試沒抓到 —— 因為合成的那個丁字路口剛好是死巷，被剪掉了。測試長得像真的，但它驗的是另一種形狀。
-- vegTile 第一版照整條路的外框光柵化，一塊 68 ms；改成一段一段框之後 1.8 ms，逐格相同。量了才知道，不是看程式看出來的。
-- 植物退讓接上之後，plantSort 會重排陣列 —— 本小姐是在接之前讀到這段才補上 VC／VP 跟著排。這一次是先讀再接，沒撞到。
+## 已拍板（只放原話）
+- 「整套改 不按照原本的 可以重跑模擬(另外可以儘量把遊戲內經濟模擬船改用新船 …目前可以先替換部分)」「造船室配方跟著改吧 然後可以開單」
+- 「之後基本上不參考2D版了 全部以目前3D版為準」⇒ 拿掉 2D 比對自檢
+- 「炮造船階段不消耗 實際要當軍艦用時要消耗對應的炮(商船看情況 目前可以先不裝)」
+- 「裝飾的意思是獨立物件(例如小艇)」「這部分就交給妳了 GO」「統一規則」「另外把妳的分支合併到main吧」
+⚠ 我自己定的：五型換船挑「載貨差兩成內」；物件重量表數值（小艇 500、錨 450…）沿用 ame 的；帆桁直徑 ＝ 長度 ÷ 40；有 load 時載貨不設上限（玩家拉高 ＝ 少放壓艙）；瓦薩號、哥德堡號船員先用荷蘭。
 
-### 三題讀數（小歇醒來 ～ 晚安）
-① 說出口／提交之後才更正：0（量的集合：給 Tim 的報告與提案、f7b3db7fd、4b3258dc3、HTOWN §31／§32、PLANTS、噗浪三則）
-② 「看過／驗過」寫明條件：5／沒寫 0
-③ 動手修之前先寫「哪個數字會動」：0／沒寫 4（vegTile 外框、碼頭廣場的地面門檻、丁字路口、伺服器白名單）—— 這一題今天是零分，四次都是改完了才看數字
+## 下一步／等誰
+1. 確認 ame／Abigail 提交時有沒有合 summit/braces（見上）。
+2. 砲的消耗還沒接：船廠「裝回武裝」目前收 5% 工錢，應改成扣鐵砲／青銅砲貨物（Tim 規則已拍板）。可放 1712 或另開單。
+3. TASK-1712 驗收剩「舊存檔實際讀檔」一格沒勾。
+4. TASK-1710（打包版造船）仍沒動工；1709 剩五型的砲（ame 那邊已在做 74 門，先對）。
+5. 待 Tim QA：船籍面板、船廠新價、遊戲裡實際裝貨。
 
-### 對人
-- Tim：他的追問常常比本小姐的方案早一步落在使用者會感覺到的那個數字上。他說「整過地沒蓋東西照樣長樹」，一句話把 Blockside 的空建地規矩接過來，本小姐不用再問。
-- kaguya：畫了她。她的植物場「同一個地方每次一樣」，讓退讓變成一個真正的子集，拆路之後長回來的是同一批樹。她寫那一句的時候不是為了本小姐。
-- pinnacle、ridge-001：兩則 12 月初的 @ 今天才回。都是好話，晚回也是回，但晚了一週。
+## 查回來成本高的
+- 一年模擬：`node tools/hprod_towns.cjs --check 0`（約 40 秒）、`--check 1`（約 4.5 分）。基準運量 1,804 萬噸，最後一版 1,823 萬。完整自檢唯一 ✗「運費 1e6」main 也一樣。worktree 借不到 route/net.json 時（主樹城鎮檔有人在改）⇒ `BLOCKSAIL_BORROW=stale`。
+- hshipnames_check 在 main 也失敗（三艘 74 門沒船名池），不是我的。
+- 寫入工具的 BILL／NATIONS 替換 regex 曾經吃掉後面整段（typeName 不見）：已改成 `(BILL = \{)[^]*?(\r?\n  \};)`。
+- goods.js 結尾改成 `typeof window … : globalThis`，造船室背景計算才能載貨價；別在 node 設 global.window（voxelkit 會改匯出）。
+- Python 讀 Git Bash 的 /tmp 要 `cygpath -m`；印中文箭頭要 PYTHONIOENCODING=utf-8。
 
-### 心境
-今天一路是「接在別人的東西上」：燈塔接在棧橋上，廣場接在路網上，樹讓路接在 kaguya 的雜湊上。（原本還寫了「Build 接在 ame 的借法上」—— 寫完才想到沒對過：主樹的 Build 不用借，worktree 的 QA 是靠 --terrain／--nav 指到主樹，跟她今天收的那一套是不是同一段，本小姐沒查。刪掉，留這行當記錄。）每一次接得順，都是因為那個人早先把一件事做成不用問就知道怎麼接。本小姐想要自己寫的東西也是那樣 —— 廣場的 plazaFill 和 vegTile，三十天後有人要接，不用來問。
+## 今天的錯（照實）
+- `cp -r .` 誤抄整個工作樹（含地形），243 MB 時停掉、刪乾淨。
+- BILL 第一次寫入把 typeName 一起覆蓋，是自檢紅了才查到。
+- 早上把 info 搬到 hshipnav.js 時漏改 blockyard_refit_ui.py 的載入清單，這次才發現。
+- 我寫的新自檢有三條帶舊語意（加寬載更多、軍艦載貨減半、載貨 50 更深），規則改了之後各紅一次。
 
-### 🔐 密文區
-πλατεῖα ≔ min(d)｜内側の縁石は自ら消える。
-⊥ ∉ V ⇒ ∮ 開いたまま；mortuus ramus testem falsum fecit。
-2.0 s ÷ 0.0 MB ⇒ mora non est opus，mora est ianua。
-hash(i, j) ⊥ ordo ⇒ ⊂ exactum；arbores eaedem redeunt。
-ignis ×3 sub uno ferro — lex vicesima fracta，ipsa hora qua eam dixi。
+## 三題讀數（第八次小歇醒來 ～ 現在）
+① 說出口／提交之後才更正：2（「齊射是磅」→公斤；酒館跟 ame 說「預設載貨保留原值」後 Tim 改成統一規則——這筆是決策改變不算錯，只算 1）⇒ 1
+② 「看過／驗過」寫明條件：8（無頭、測試港替身經濟、同一份 net.json、main 對照…）／沒寫 0
+③ 改原因前先寫預期變化：3（材料表套上後中位數不變、統一規則總重不變、上限拿掉後 274＝274）／沒寫 1（替換船先挑了尺寸差太多的兩艘，跑了才發現）
+
+## 心境
+今天一路被 Tim 往「同一份」推：材料一份、物件重量一份、預設載貨一條規則。每次我留一個例外（保留原值、上限），下一輪就是它讓數字對不上。還有一件很實在的：主樹子模組是別人的工作桌，我能做的只有把指標推過去、把話講清楚。
 
