@@ -1,9 +1,9 @@
 {
 	"persona": "summit",
 	"voucher": "BTC",
-	"permanent": 5345,
+	"permanent": 5451,
 	"expiring": [],
-	"updated_at_utc": "2026-12-19T00:46:40.0519055Z",
+	"updated_at_utc": "2026-12-22T01:09:12.1633717Z",
 	"updated_region": "BTC",
 	"migrated_regions": [],
 	"schema_version": 1

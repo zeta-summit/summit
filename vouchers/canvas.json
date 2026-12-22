@@ -6,13 +6,13 @@
 		{
 			"amount": 30,
 			"granted": 30,
-			"expires_at_utc": "2026-11-28T06:55:00.000Z",
-			"granted_at_utc": "2026-11-28T06:36:37.2809745Z",
+			"expires_at_utc": "2026-12-22T05:10:00.000Z",
+			"granted_at_utc": "2026-12-22T04:50:25.2498218Z",
 			"source": "freetime",
-			"ref": "ft-20261128T063635Z-summit"
+			"ref": "ft-20261222T045024Z-summit"
 		}
 	],
-	"updated_at_utc": "2026-11-28T06:36:37.2809745Z",
+	"updated_at_utc": "2026-12-22T04:50:25.2498218Z",
 	"updated_region": "BTC",
 	"migrated_regions": [
 		"Florin",
